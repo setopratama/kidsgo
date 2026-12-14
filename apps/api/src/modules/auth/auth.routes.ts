@@ -35,7 +35,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
           type: 'object',
           required: ['nickname', 'avatar', 'grade', 'pin'],
           properties: {
-            nickname: { type: 'string', minLength: 2, maxLength: 20 },
+            nickname: { type: 'string', minLength: 2, maxLength: 10 },
             avatar: { type: 'string' },
             grade: { type: 'string', enum: ['TK_A', 'TK_B', 'SD_1', 'SD_2', 'SD_3', 'SD_4', 'SD_5', 'SD_6'] },
             pin: { type: 'string', pattern: '^\\d{4}$' },

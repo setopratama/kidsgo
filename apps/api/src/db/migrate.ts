@@ -194,6 +194,26 @@ export function runMigrations(): void {
       );
     `);
 
+    // Jumlah soal yang diselesaikan per hari, untuk grafik progres
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS daily_progress (
+        player_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+        day TEXT NOT NULL,
+        count INTEGER NOT NULL,
+        PRIMARY KEY (player_id, day)
+      );
+    `);
+
+    // Total soal selesai per jenis, untuk diagram lingkaran
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS kind_progress (
+        player_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+        kind TEXT NOT NULL,
+        count INTEGER NOT NULL,
+        PRIMARY KEY (player_id, kind)
+      );
+    `);
+
     // 14. Akun Tamu Demo Default (agar anak/pengunjung dapat mencoba bermain langsung)
     db.exec(`
       INSERT OR IGNORE INTO players (

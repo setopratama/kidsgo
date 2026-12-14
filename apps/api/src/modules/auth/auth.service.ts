@@ -134,8 +134,8 @@ export class AuthService {
     const db = getDb();
     const nickname = params.nickname.trim();
 
-    if (!nickname || nickname.length < 2 || nickname.length > 20) {
-      throw new Error('Nama/nickname anak harus terdiri dari 2 hingga 20 karakter.');
+    if (!nickname || nickname.length < 2 || nickname.length > 10) {
+      throw new Error('Nama/nickname anak harus terdiri dari 2 hingga 10 karakter.');
     }
 
     // Validasi 4-digit PIN

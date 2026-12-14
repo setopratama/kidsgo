@@ -37,7 +37,7 @@ describe('Rewards (Badges, Cards) & Leaderboard Engine', () => {
     player1Cookie = `kidsgo_player_token=${p1.sessionToken}`;
 
     const p2 = await AuthService.registerPlayer({
-      nickname: 'Siti_Bintang',
+      nickname: 'Siti_Bin',
       avatar: '🐱',
       grade: 'SD_1',
       pin: '5678',
@@ -200,7 +200,7 @@ describe('Rewards (Badges, Cards) & Leaderboard Engine', () => {
     assert.ok(list.length >= 2);
 
     // Siti Bintang (150 XP) harus berada di Rank 1
-    assert.strictEqual(list[0].nickname, 'Siti_Bintang');
+    assert.strictEqual(list[0].nickname, 'Siti_Bin');
     assert.strictEqual(list[0].rank, 1);
     assert.strictEqual(list[0].total_xp, 150);
 

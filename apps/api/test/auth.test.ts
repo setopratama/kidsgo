@@ -26,7 +26,7 @@ describe('Auth & Security (Child & Admin)', () => {
     await app.close();
   });
 
-  const testNickname = `Budi_${Date.now()}`;
+  const testNickname = `T${Date.now() % 1e8}`; // maks. 10 karakter
   let playerCookie = '';
   let playerId = '';
 

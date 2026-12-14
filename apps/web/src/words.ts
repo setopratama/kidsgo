@@ -1,0 +1,33 @@
+export type Word = { word: string; indo: string; theme: 'animal' | 'school' };
+
+// Susun kata: tema hewan (sama dengan animals.tsx) dan tema sekolah.
+export const WORDS: Word[] = [
+  { word: 'CAT', indo: 'KUCING', theme: 'animal' },
+  { word: 'DOG', indo: 'ANJING', theme: 'animal' },
+  { word: 'PIG', indo: 'BABI', theme: 'animal' },
+  { word: 'COW', indo: 'SAPI', theme: 'animal' },
+  { word: 'FISH', indo: 'IKAN', theme: 'animal' },
+  { word: 'DUCK', indo: 'BEBEK', theme: 'animal' },
+  { word: 'FROG', indo: 'KATAK', theme: 'animal' },
+  { word: 'BIRD', indo: 'BURUNG', theme: 'animal' },
+  { word: 'KANGAROO', indo: 'KANGURU', theme: 'animal' },
+  { word: 'MOSQUITO', indo: 'NYAMUK', theme: 'animal' },
+  { word: 'ELEPHANT', indo: 'GAJAH', theme: 'animal' },
+  { word: 'GIRAFFE', indo: 'JERAPAH', theme: 'animal' },
+  { word: 'BUTTERFLY', indo: 'KUPU-KUPU', theme: 'animal' },
+  { word: 'CROCODILE', indo: 'BUAYA', theme: 'animal' },
+  { word: 'PENCIL', indo: 'PENSIL', theme: 'school' },
+  { word: 'BAG', indo: 'TAS', theme: 'school' },
+  { word: 'BOOK', indo: 'BUKU', theme: 'school' },
+  { word: 'PEN', indo: 'PULPEN', theme: 'school' },
+  { word: 'RULER', indo: 'PENGGARIS', theme: 'school' },
+  { word: 'ERASER', indo: 'PENGHAPUS', theme: 'school' },
+  { word: 'NOTEBOOK', indo: 'BUKU TULIS', theme: 'school' },
+  { word: 'CRAYON', indo: 'KRAYON', theme: 'school' },
+  { word: 'SCISSORS', indo: 'GUNTING', theme: 'school' },
+  { word: 'GLUE', indo: 'LEM', theme: 'school' },
+  { word: 'SCHOOL', indo: 'SEKOLAH', theme: 'school' },
+  { word: 'TEACHER', indo: 'GURU', theme: 'school' },
+  { word: 'CHAIR', indo: 'KURSI', theme: 'school' },
+  { word: 'BLACKBOARD', indo: 'PAPAN TULIS', theme: 'school' },
+];

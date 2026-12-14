@@ -8,6 +8,7 @@ import { questionBankRoutes } from './modules/question-bank/question-bank.routes
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { gameEngineRoutes } from './modules/game-engine/game-engine.routes.js';
 import { rewardsRoutes } from './modules/rewards/rewards.routes.js';
+import { scoreRoutes } from './modules/score/score.routes.js';
 import { leaderboardRoutes } from './modules/leaderboard/leaderboard.routes.js';
 
 export function buildServer(): FastifyInstance {
@@ -55,6 +56,7 @@ export function buildServer(): FastifyInstance {
   app.register(gameEngineRoutes);
   app.register(rewardsRoutes);
   app.register(leaderboardRoutes);
+  app.register(scoreRoutes);
 
   return app;
 }
