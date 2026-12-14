@@ -26,7 +26,7 @@ export function useScoreSync(
   useEffect(() => {
     if (user === null) return;
     let stale = false;
-    fetch('/api/score', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stars, ...kinds }) })
+    fetch(`${import.meta.env.BASE_URL}api/score`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stars, ...kinds }) })
       .then(async (res) => {
         if (stale) return;
         if (res.status === 401) return setUser(null);
@@ -48,7 +48,7 @@ export function useScoreSync(
   }, [user, stars, setStars, kinds, setKinds]);
 
   async function logout() {
-    const res = await post('/api/auth/player/logout').catch(() => null);
+    const res = await post(`${import.meta.env.BASE_URL}api/auth/player/logout`).catch(() => null);
     if (!res?.ok) return alert('Belum bisa keluar. Coba lagi.');
     setUser(null);
     setProgress(null);
@@ -73,7 +73,7 @@ export function Login({ user, setUser, logout }: ReturnType<typeof useScoreSync>
     const isNew = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'register';
     const body = { nickname: name.trim(), pin, ...(isNew && { avatar: '🦊', grade: 'SD_1' }) };
     try {
-      const res = await post(`/api/auth/player/${isNew ? 'register' : 'login'}`, body);
+      const res = await post(`${import.meta.env.BASE_URL}api/auth/player/${isNew ? 'register' : 'login'}`, body);
       const json = await res.json();
       if (!res.ok) return setError(json.message);
       setUser(json.player.nickname);
