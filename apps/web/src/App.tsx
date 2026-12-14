@@ -222,8 +222,7 @@ function Game({ items, stars, onSolved, onBack }: { items: Item[]; stars: number
       <GameHeader stars={stars} onBack={onBack} onNext={solved ? next : undefined} />
       {'indo' in item ? (
         <>
-          <p className="hint">Susun kata ini dalam bahasa Inggris!</p>
-          <p className="indo"><em className="tag">{item.theme === 'animal' ? '🐾 Tema: Hewan' : '🏫 Tema: Sekolah'}</em><br />{item.indo}</p>
+          <p className="indo">{item.indo}</p>
         </>
       ) : (
         <>
